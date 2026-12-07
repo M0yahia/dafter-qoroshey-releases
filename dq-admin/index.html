@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إدارة دفتر قروشي</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f7f9;color:#17202a;margin:0;padding:16px}
+.box{max-width:420px;margin:8vh auto;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,30,40,.06)}
+.wrap{max-width:1120px;margin:0 auto}.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:14px;margin:10px 0;overflow-x:auto}
+input,button{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid #ccd3da;font-size:16px;margin:6px 0}
+button{background:#0f6b4f;color:#fff;border:0;cursor:pointer}.muted{color:#667085;font-size:13px}.err{background:#fdecec;color:#9f1d1d;border-radius:8px;padding:8px 10px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #eceff2;padding:8px;text-align:right;vertical-align:top;white-space:nowrap}th{color:#475467;background:#fafbfc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.num{font-size:22px;font-weight:700}.logout{float:left;width:auto;padding:6px 14px;margin:0}
+h3{margin:0 0 8px}
+</style></head><body>
+<div id="login" class="box"><h2>إدارة دفتر قروشي</h2><p class="muted">صفحة خاصة. سجل دخولك للمتابعة.</p><div id="msg"></div>
+<form id="f"><input id="email" type="email" autocomplete="username" placeholder="البريد" required><input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" required><button type="submit">دخول</button></form></div>
+<div id="dash" class="wrap" hidden></div>
+<script>
+const API='https://hqbgrzfdzllmaoipihyd.functions.supabase.co/dq-admin';
+const $=id=>document.getElementById(id);
+function el(t,txt,cls){const e=document.createElement(t);if(txt!==undefined)e.textContent=String(txt);if(cls)e.className=cls;return e}
+function amt(m,p){p=Number.isFinite(Number(p))?Number(p):2;return (Number(m||0)/Math.pow(10,p)).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}
+function ts(v){if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toISOString().replace('T',' ').slice(0,16)+' UTC'}
+function stat(label,val,sub){const c=el('div',undefined,'card');c.append(el('div',label,'muted'),el('div',val,'num'));if(sub)c.append(el('div',sub,'muted'));return c}
+function table(title,heads,rows){const c=el('div',undefined,'card');c.append(el('h3',title));const t=el('table');const h=el('tr');heads.forEach(x=>h.append(el('th',x)));t.append(h);
+ if(!rows.length){const r=el('tr');const td=el('td','لا بيانات','muted');td.colSpan=heads.length;r.append(td);t.append(r)}
+ rows.forEach(r=>{const tr=el('tr');r.forEach(x=>tr.append(el('td',x)));t.append(tr)});c.append(t);return c}
+function render(d){const t=d.totals||{},f=d.finance||{},root=$('dash');root.replaceChildren();
+ const out=el('button','خروج','logout');out.onclick=()=>{sessionStorage.removeItem('dqt');location.reload()};
+ root.append(out,el('h1','إدارة دفتر قروشي'));
+ const g=el('div',undefined,'grid');
+ g.append(stat('المستخدمون',t.users_total??0,'مؤكد: '+(t.users_confirmed??0)),
+  stat('نشط 24س/7ي/30ي',`${t.active_24h??0} / ${t.active_7d??0} / ${t.active_30d??0}`),
+  stat('الأخطاء',t.errors_total??0,'آخر 24 ساعة: '+(t.errors_24h??0)),
+  stat('الحسابات / القيود',`${f.accounts_total??0} / ${f.entries_total??0}`),
+  stat('متوسط حسابات لكل مستخدم',f.avg_accounts_per_user??0),
+  stat('متوسط قيود لكل مستخدم',f.avg_entries_per_user??0));
+ root.append(g,
+  table('إجمالي الأرصدة حسب العملة (تجميعي فقط)',['العملة','عدد الحسابات','الإجمالي','متوسط الحساب'],(d.finance_by_currency||[]).map(x=>[x.currency_code,x.accounts,amt(x.total_balance_minor,x.decimal_places),amt(x.avg_balance_minor,x.decimal_places)])),
+  table('النسخ',['النسخة','البناء','المستخدمون'],(d.versions||[]).map(x=>[x.app_version,x.build,x.users])),
+  table('المستخدمون',['البريد','الاسم','مؤكد','آخر دخول','آخر ظهور','النسخة','أخطاء','أخطاء 24س'],(d.users||[]).map(x=>[x.email,x.name,x.confirmed?'نعم':'لا',ts(x.last_sign_in_at),x.last_day||'',(x.app_version||'')+(x.build?'+'+x.build:''),x.errors_total,x.errors_24h])),
+  table('آخر الأخطاء (نوع/مكان فقط)',['الوقت','البريد','النسخة','النوع','المكان'],(d.errors||[]).map(x=>[ts(x.created_at),x.email,(x.app_version||'')+(x.build?'+'+x.build:''),x.kind,x.location])));
+ root.append(el('p','لا توجد هنا نصوص رسائل أو ملاحظات أو أسماء حسابات أو أرصدة لكل مستخدم.','muted'));
+ $('login').hidden=true;root.hidden=false}
+async function load(){const tk=sessionStorage.getItem('dqt');if(!tk)return false;
+ try{const r=await fetch(API,{headers:{authorization:'Bearer '+tk}});if(!r.ok){sessionStorage.removeItem('dqt');return false}render(await r.json());return true}catch(e){return false}}
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg');m.replaceChildren();
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('pw').value})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===429){m.append(el('div','محاولات كثيرة. جرب بعد عشر دقائق.','err'));return}
+  if(!r.ok||!j.token){m.append(el('div','بيانات الدخول غير صحيحة.','err'));return}
+  sessionStorage.setItem('dqt',j.token);$('pw').value='';if(!(await load()))m.append(el('div','تعذر تحميل البيانات.','err'))}
+ catch(x){m.append(el('div','تعذر الاتصال.','err'))}};
+load();
+</script></body></html>
