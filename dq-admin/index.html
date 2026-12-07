@@ -34,7 +34,7 @@ function render(d){const t=d.totals||{},f=d.finance||{},root=$('dash');root.repl
   stat('متوسط حسابات لكل مستخدم',f.avg_accounts_per_user??0),
   stat('متوسط قيود لكل مستخدم',f.avg_entries_per_user??0));
  root.append(g,
-  table('إجمالي الأرصدة حسب العملة (تجميعي فقط)',['العملة','عدد الحسابات','الإجمالي','متوسط الحساب'],(d.finance_by_currency||[]).map(x=>[x.currency_code,x.accounts,amt(x.total_balance_minor,x.decimal_places),amt(x.avg_balance_minor,x.decimal_places)])),
+  table('إجمالي الأرصدة حسب العملة (تجميعي، يظهر عند 5 مستخدمين على الأقل)',['العملة','عدد الحسابات','الإجمالي','متوسط الحساب'],(d.finance_by_currency||[]).map(x=>[x.currency_code,x.accounts,x.visible?amt(x.total_balance_minor,x.decimal_places):'عدد قليل - مخفي',x.visible?amt(x.avg_balance_minor,x.decimal_places):'عدد قليل - مخفي'])),
   table('النسخ',['النسخة','البناء','المستخدمون'],(d.versions||[]).map(x=>[x.app_version,x.build,x.users])),
   table('المستخدمون',['البريد','الاسم','مؤكد','آخر دخول','آخر ظهور','النسخة','أخطاء','أخطاء 24س'],(d.users||[]).map(x=>[x.email,x.name,x.confirmed?'نعم':'لا',ts(x.last_sign_in_at),x.last_day||'',(x.app_version||'')+(x.build?'+'+x.build:''),x.errors_total,x.errors_24h])),
   table('آخر الأخطاء (نوع/مكان فقط)',['الوقت','البريد','النسخة','النوع','المكان'],(d.errors||[]).map(x=>[ts(x.created_at),x.email,(x.app_version||'')+(x.build?'+'+x.build:''),x.kind,x.location])));
