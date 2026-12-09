@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حذف حساب دفتر قروشي</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.8}</style></head><body>
+<h1>حذف حسابك في دفتر قروشي</h1>
+<p><b>من جوه التطبيق (الأسرع):</b> تاب "العائلة" (الحساب والمزامنة)، ثم "حذف حسابي"، واكتب كلمة التأكيد. بيتمسح حسابك وكل بياناتك المتزامنة على الخادم فورًا ومش بيمكن استرجاعها.</p>
+<p><b>لو مش قادر تفتح التطبيق:</b> ابعت إيميل من الإيميل المسجل بيه إلى mytma24@gmail.com بعنوان "حذف حساب دفتر قروشي"، وهنمسح حسابك وبياناتك خلال 7 أيام.</p>
+<h2>اللي بيتمسح</h2>
+<p>حسابك وملفك الشخصي والحسابات والمعاملات والميزانيات والديون والمعادن المتزامنة وتقارير الأخطاء المرتبطة بحسابك. لو كنت منشئ عائلة مشتركة، العائلة بتتفك وباقي الأعضاء بيحتفظوا ببياناتهم بدون مشاركة.</p>
+<p>البيانات اللي على موبايلك بتتمسح لما تمسح التطبيق أو بياناته.</p>
+<hr><div id="f"><h2>احذف حسابك من هنا بدون التطبيق / Delete from this page (no app needed)</h2>
+<p>سجّل دخول بإيميلك وكلمة السر، وبعدين اكتب كلمة التأكيد. Sign in, then type DELETE to confirm. Accounts created with Google only: use the email option above.</p>
+<p><input id="e" type="email" placeholder="email" autocomplete="username" style="width:100%;padding:.5rem"></p>
+<p><input id="p" type="password" placeholder="password" autocomplete="current-password" style="width:100%;padding:.5rem"></p>
+<p><input id="c" placeholder="DELETE / حذف" style="width:100%;padding:.5rem"></p>
+<p><button id="b" style="padding:.6rem 1.2rem">Delete my account / احذف حسابي</button></p><p id="m"></p></div>
+<script>
+const U="https://hqbgrzfdzllmaoipihyd.supabase.co",K="sb_publishable_pkpqqQNPSut1wmW7-lbRUQ_jJA5qSh7";
+const $=i=>document.getElementById(i),say=t=>$("m").textContent=t;
+$("b").onclick=async()=>{
+ const w=$("c").value.trim().toUpperCase();
+ if(w!=="DELETE"&&w!=="حذف"){say("Type DELETE (or حذف) to confirm.");return}
+ $("b").disabled=true;say("...");
+ try{
+  let r=await fetch(U+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({email:$("e").value.trim(),password:$("p").value})});
+  if(!r.ok){say("Wrong email or password / الإيميل أو كلمة السر غلط");$("b").disabled=false;return}
+  const t=(await r.json()).access_token;
+  r=await fetch(U+"/rest/v1/rpc/delete_my_account",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:"{}"});
+  if(r.ok){say("Done. Your account and data were deleted. / تم حذف حسابك وبياناتك.");$("f").querySelectorAll("input,button").forEach(x=>x.disabled=true)}
+  else{say("Could not delete (error "+r.status+"). Email mytma24@gmail.com / معرفناش نحذف، ابعت إيميل");$("b").disabled=false}
+ }catch(e){say("Network error / مشكلة في النت");$("b").disabled=false}
+};
+</script>
+<hr dir="ltr"><div dir="ltr"><h1>Delete your Daftar Qoroshey account</h1>
+<p><b>In the app (fastest):</b> "Family" tab (Account and sync), "Delete my account", then type the confirmation word. Your account and all synced data on our server are deleted immediately and cannot be recovered.</p>
+<p><b>If you cannot open the app:</b> email mytma24@gmail.com from your registered address with the subject "Delete Daftar Qoroshey account". We delete your account and data within 7 days.</p>
+<h2>What is deleted</h2><p>Your account, profile, accounts, transactions, budgets, debts, metal holdings and error reports linked to your account. If you own a shared family, it is dissolved and other members keep their own data unshared. Data stored only on your phone is removed when you uninstall the app or clear its data.</p></div>
+</body></html>
