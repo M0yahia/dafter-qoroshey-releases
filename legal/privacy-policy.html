@@ -7,7 +7,7 @@
 <li>بيانات الحساب: الإيميل والاسم اللي بتدخلهم.</li>
 <li>تقارير أخطاء مجهولة: رقم نسخة التطبيق ونوع الخطأ ومكانه في الكود. من غير رسائل ولا مبالغ ولا أسماء.</li></ul>
 <h2>الرسائل والإشعارات</h2>
-<p>لو فعّلت التقاط رسائل البنك أو إشعاراته، التطبيق بيقرأ بس الرسائل من الجهات اللي اخترتها، ويحلل المبلغ والتاجر والتاريخ على موبايلك. نص الرسالة مش بيتخزن ومش بيتبعت لأي مكان.</p>
+<p>لو فعّلت التقاط رسائل البنك أو إشعاراته، التطبيق بيقرأ بس الرسائل من الجهات اللي اخترتها، ويحلل المبلغ والتاجر والتاريخ على موبايلك. نص الرسالة مش بيتخزن ومش بيتبعت لأي مكان، إلا لو شغّلت خيار قراءة الرسائل غير المفهومة بالذكاء الاصطناعي.</p>
 <p>اختياري ومقفول في الأصل: خيار «اسأل الذكاء الاصطناعي لو الرسالة مش مفهومة». لو شغّلته، ورسالة بنك معينة التطبيق مقدرش يفهمها بنفسه، بيتبعت نص الرسالة لوحده لخدمة ذكاء اصطناعي (Google Gemini) عن طريق خادم التطبيق عشان يستخرج منها المبلغ والتاجر. مش بيتبعت معاها أي بيانات حساب ولا رصيد ولا اسم ولا رقم موبايل. أكواد التحقق وكلمات المرور مش بتتبعت أبدًا مهما كان الإعداد، والنص مش بنحفظه عندنا.</p>
 <p>المساعد اللي جوه التطبيق بيشتغل بنفس الطريقة: بيتبعت كلامك اللي كتبته أو قلته للخدمة عشان تفهمه، من غير بياناتك المالية. لو مفيش إنترنت أو الخدمة مش متاحة، التطبيق بيرجع لقواعد محلية على الموبايل.</p>
 <h2>المشاركة</h2>
@@ -22,7 +22,7 @@
 <ul><li>Your financial records live on your phone. If you sign in, they sync to your account on Supabase so you can restore them on another phone.</li>
 <li>Account data: the email and name you enter.</li>
 <li>Anonymous error reports: app version, error type and code location only. No messages, amounts or names.</li>
-<li>If you turn on bank SMS or notification capture, the app reads only messages from the senders you pick, parses amount, merchant and date on the device, and does not store or send the message text.</li>
+<li>If you turn on bank SMS or notification capture, the app reads only messages from the senders you pick, parses amount, merchant and date on the device, and does not store or send the message text, except when the AI reading option is on.</li>
 <li>Optional and off by default: "Ask the AI when a message is unclear". If you turn it on and the app cannot read a particular bank notification, that message text alone is sent to an AI service (Google Gemini) through our server to extract the amount and merchant. No account details, balances, names or phone numbers go with it. Verification codes and passwords are never sent whatever the setting, and we do not store the text.</li>
 <li>The in-app assistant works the same way: the words you type or say are sent to the service so it can understand them, without your financial data. If there is no connection or the service is unavailable, the app falls back to on-device rules.</li>
 <li>No ads, no selling or sharing of data. Supabase hosts data on our behalf.</li>
