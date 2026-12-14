@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m0yahia.github.io/dafter-qoroshey-releases/sitemap.xml
