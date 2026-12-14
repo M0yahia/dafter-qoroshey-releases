@@ -40,7 +40,7 @@ header{height:82px;display:flex;align-items:center;position:absolute;top:0;left:
 footer{padding:24px 0 18px;border-top:1px solid var(--line)}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:22px;font-size:12px;color:#526663}.copyright{text-align:center;font-size:10px;color:#8b9690;margin-top:20px}
 @media(max-width:850px){.navlinks{display:none}.hero:before{left:-360px;opacity:.14}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-copy{text-align:center}.hero p{margin-inline:auto}.underline{margin-inline:auto}.btns,.stores{justify-content:center}.hero-art{height:455px}.feature-grid{grid-template-columns:repeat(3,1fr)}.why-card{grid-template-columns:1fr;text-align:center}.why-list{max-width:360px;margin:auto;text-align:right}.cta-box{flex-direction:column;text-align:center}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}header{height:70px}.brand{font-size:16px}.nav-btn{font-size:11px;padding:8px 12px}.hero{padding:105px 0 35px;min-height:auto}h1{font-size:48px}.hero h2{font-size:19px}.hero p{font-size:14px}.hero-art{height:420px;transform:scale(.9);margin:-5px -15px}.phone{transform:rotate(-6deg) scale(.9)}.decor-mug{left:0;bottom:5%}.features{padding:48px 0}.feature-grid{grid-template-columns:repeat(2,1fr);gap:8px}.feature{border:0;padding:17px 8px}.section-title h2{font-size:24px}.why-card{padding:27px 18px}.why-copy h2{font-size:24px}.stats{gap:5px}.stat{padding:0 12px}.stat strong{font-size:28px}.cta-box{padding:30px 18px}.cta-box h2{font-size:21px}.foot{justify-content:center;text-align:center}.footlinks{justify-content:center;flex-wrap:wrap}}
-.lang{border:1px solid #cbbda9;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--ink);margin-inline-start:auto;margin-inline-end:14px;font-family:Alexandria,sans-serif}.lang:hover{background:#fff9f0}.navr{display:flex;align-items:center}.nav-btn,.lang{background:#f7f1e7;color:#082e32;border:1px solid #cbbda9}.nav-btn:hover{background:#fff9f0}</style>
+.lang{border:1px solid #cbbda9;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--ink);margin-inline-start:auto;margin-inline-end:14px;font-family:Alexandria,sans-serif}.lang:hover{background:#fff9f0}.navr{display:flex;align-items:center}.nav-btn,.lang{background:#f7f1e7;color:#082e32;border:1px solid #cbbda9}.nav-btn:hover{background:#fff9f0}.visits{font-size:12px;color:var(--muted);margin-top:4px}.visits b{font-family:Alexandria,sans-serif;font-weight:600;color:var(--teal2);direction:ltr;unicode-bidi:isolate}</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -73,5 +73,15 @@ footer{padding:24px 0 18px;border-top:1px solid var(--line)}.foot{display:flex;a
 </div></div></section>
 <section class="cta" id="download"><div class="wrap"><div class="cta-box"><div><h2>ابدأ رحلتك المالية مع دفتر قروشي</h2><p>حمّل التطبيق الآن واستمتع بتجربة مميزة.</p></div><a class="btn" href="https://github.com/M0yahia/dafter-qoroshey-releases/releases/latest/download/dafter-qoroshey.apk">حمّل التطبيق ↓</a></div></div></section>
 </main>
-<footer id="faq"><div class="wrap"><div class="foot"><a class="brand" href="#"><img class="logo" src="logo.png" alt="دفتر قروشي" width="42" height="42"> دفتر قروشي</a><div class="footlinks"><a href="#features">مميزات التطبيق</a><a href="#why">عن التطبيق</a><a href="mailto:mytma24@gmail.com">تواصل معنا</a><a href="legal/privacy-policy.html">سياسة الخصوصية</a></div></div><div class="copyright">© 2026 دفتر قروشي. جميع الحقوق محفوظة.</div></div></footer>
+<footer id="faq"><div class="wrap"><div class="foot"><a class="brand" href="#"><img class="logo" src="logo.png" alt="دفتر قروشي" width="42" height="42"> دفتر قروشي</a><div class="footlinks"><a href="#features">مميزات التطبيق</a><a href="#why">عن التطبيق</a><a href="mailto:mytma24@gmail.com">تواصل معنا</a><a href="legal/privacy-policy.html">سياسة الخصوصية</a></div></div><div class="copyright">© 2026 دفتر قروشي. جميع الحقوق محفوظة.</div><div class="copyright visits" id="visits" hidden>عدد الزيارات <b id="visits-n"></b></div></div></footer><script>
+(function(){var U='https://hqbgrzfdzllmaoipihyd.supabase.co/rest/v1/rpc/',K='sb_publishable_pkpqqQNPSut1wmW7-lbRUQ_jJA5qSh7';
+function call(f){return fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(n){if(typeof n!=='number'||!(n>=1))throw 0;return n})}
+var seen=false;try{seen=sessionStorage.getItem('dq_visit')==='1'}catch(e){}
+call(seen?'site_visit_count':'site_visit_hit').then(function(n){
+try{sessionStorage.setItem('dq_visit','1')}catch(e){}
+var el=document.getElementById('visits-n');if(!el)return;
+el.textContent=n.toLocaleString('en-US');document.getElementById('visits').hidden=false;
+}).catch(function(){});
+})();
+</script>
 </body></html>

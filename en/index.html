@@ -46,7 +46,7 @@ body{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif}h1{letter-spacin
 @media(max-width:850px){.hero:before{right:-360px;left:auto}.hero-copy{text-align:center}.underline{margin-inline:auto}.why-list{text-align:left}}
 .brand,.nav-btn,.lang{white-space:nowrap}h1{font-size:clamp(40px,5vw,64px)}.nav-btn,.lang{background:#f7f1e7;color:#082e32;border:1px solid #cbbda9}.nav-btn:hover{background:#fff9f0}
 @media(max-width:560px){.brand{font-size:14px;gap:7px}.logo{width:34px;height:34px;border-radius:11px}.nav-btn,.lang{padding:8px 10px;font-size:11px}.lang{margin-inline-end:6px}h1{font-size:40px}}
-</style>
+.visits{font-size:12px;color:var(--muted);margin-top:4px}.visits b{font-family:Alexandria,sans-serif;font-weight:600;color:var(--teal2);direction:ltr;unicode-bidi:isolate}</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -79,5 +79,15 @@ body{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif}h1{letter-spacin
 </div></div></section>
 <section class="cta" id="download"><div class="wrap"><div class="cta-box"><div><h2>Start your money journey with dafter qoroshey</h2><p>Download the app and try it today.</p></div><a class="btn" href="https://github.com/M0yahia/dafter-qoroshey-releases/releases/latest/download/dafter-qoroshey.apk">Get the app ↓</a></div></div></section>
 </main>
-<footer id="faq"><div class="wrap"><div class="foot"><a class="brand" href="#"><img class="logo" src="../logo.png" alt="dafter qoroshey" width="42" height="42"> dafter qoroshey</a><div class="footlinks"><a href="#features">Features</a><a href="#why">About</a><a href="mailto:mytma24@gmail.com">Contact us</a><a href="../legal/privacy-policy.html">Privacy policy (Arabic)</a></div></div><div class="copyright">© 2026 dafter qoroshey. All rights reserved.</div></div></footer>
+<footer id="faq"><div class="wrap"><div class="foot"><a class="brand" href="#"><img class="logo" src="../logo.png" alt="dafter qoroshey" width="42" height="42"> dafter qoroshey</a><div class="footlinks"><a href="#features">Features</a><a href="#why">About</a><a href="mailto:mytma24@gmail.com">Contact us</a><a href="../legal/privacy-policy.html">Privacy policy (Arabic)</a></div></div><div class="copyright">© 2026 dafter qoroshey. All rights reserved.</div><div class="copyright visits" id="visits" hidden>Visits <b id="visits-n"></b></div></div></footer><script>
+(function(){var U='https://hqbgrzfdzllmaoipihyd.supabase.co/rest/v1/rpc/',K='sb_publishable_pkpqqQNPSut1wmW7-lbRUQ_jJA5qSh7';
+function call(f){return fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(n){if(typeof n!=='number'||!(n>=1))throw 0;return n})}
+var seen=false;try{seen=sessionStorage.getItem('dq_visit')==='1'}catch(e){}
+call(seen?'site_visit_count':'site_visit_hit').then(function(n){
+try{sessionStorage.setItem('dq_visit','1')}catch(e){}
+var el=document.getElementById('visits-n');if(!el)return;
+el.textContent=n.toLocaleString('en-US');document.getElementById('visits').hidden=false;
+}).catch(function(){});
+})();
+</script>
 </body></html>
