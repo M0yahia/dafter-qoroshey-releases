@@ -1,15 +1,16 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سياسة الخصوصية - دفتر قروشي</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.8}h1,h2{line-height:1.3}</style></head><body>
 <h1>سياسة الخصوصية: دفتر قروشي</h1>
-<p>آخر تحديث: 18 ديسمبر 2026.</p>
+<p>آخر تحديث: 1 يناير 2027.</p>
 <h2>اللي بنخزنه</h2>
 <ul><li>بياناتك المالية (المعاملات والحسابات والميزانيات والديون) بتتخزن على موبايلك. لو سجلت حساب، بتتزامن مع حسابك على خادم Supabase عشان تستعيدها على موبايل تاني.</li>
 <li>بيانات الحساب: الإيميل والاسم اللي بتدخلهم.</li>
-<li>تقارير أخطاء مجهولة: رقم نسخة التطبيق ونوع الخطأ ومكانه في الكود. من غير رسائل ولا مبالغ ولا أسماء.</li></ul>
+<li>تقارير أخطاء مجهولة: رقم نسخة التطبيق ونوع الخطأ ومكانه في الكود. من غير رسائل ولا مبالغ ولا أسماء.</li><li>نسخة احتياطية على Google Drive (اختيارية ومقفولة في الأصل): لو شغّلتها، التطبيق بيحفظ ملف نسخة من بياناتك مرة كل يوم في مجلد اسمه Qoroshey جوه حسابك انت على Google Drive. التطبيق بيشوف بس الملفات اللي هو عملها بنفسه، وباقي درايفك مش بيشوفه. الملف ده على حسابك انت مش عندنا، وبيتمسح لما تمسحه من درايف أو توقف النسخ من الإعدادات.</li></ul>
 <h2>الرسائل والإشعارات</h2>
 <p>لو فعّلت التقاط رسائل البنك أو إشعاراته، التطبيق بيقرأ بس الرسائل من الجهات اللي اخترتها، ويحلل المبلغ والتاجر والتاريخ على موبايلك. نص الرسالة مش بيتخزن ومش بيتبعت لأي مكان، إلا لو شغّلت خيار قراءة الرسائل غير المفهومة بالذكاء الاصطناعي.</p>
 <p>اختياري ومقفول في الأصل: خيار «اسأل الذكاء الاصطناعي لو الرسالة مش مفهومة». لو شغّلته، ورسالة بنك معينة التطبيق مقدرش يفهمها بنفسه، بيتبعت نص الرسالة لوحده لخدمة ذكاء اصطناعي (Google Gemini) عن طريق خادم التطبيق عشان يستخرج منها المبلغ والتاجر. مش بيتبعت معاها أي بيانات حساب ولا رصيد ولا اسم ولا رقم موبايل. أكواد التحقق وكلمات المرور مش بتتبعت أبدًا مهما كان الإعداد، والنص مش بنحفظه عندنا.</p>
 <p>المساعد اللي جوه التطبيق بيشتغل بنفس الطريقة: بيتبعت كلامك اللي كتبته أو قلته للخدمة عشان تفهمه، من غير بياناتك المالية. لو مفيش إنترنت أو الخدمة مش متاحة، التطبيق بيرجع لقواعد محلية على الموبايل.</p>
+<h2>الإشعارات</h2><p>بنستخدم خدمة إشعارات جوجل (Firebase Cloud Messaging) عشان إشعار التحديث يوصل والموبايل مقفول. الموبايل بيشترك في موضوع عام للتحديثات، وما بيتبعتش معاه اسمك ولا إيميلك ولا أي بيانات مالية، والإشعار نفسه مش فيه غير إن فيه نسخة جديدة. تقدر تقفل إشعارات التطبيق من إعدادات الموبايل في أي وقت.</p>
 <h2>المشاركة</h2>
 <p>مش بنبيع ولا بنشارك بياناتك مع أي طرف ولا بنعرض إعلانات. Supabase بتستضيف البيانات نيابة عنا.</p>
 <h2>الصوت والكاميرا</h2>
@@ -18,13 +19,13 @@
 <p>خدمة «عليا كام» بتقرأ فاتورة المطعم بالكاميرا. أول مرة تستخدمها التطبيق بيسألك موافقة واضحة على الموبايل، ومش بيبعت أي حاجة قبل ما توافق. لو وافقت، صورة الفاتورة بتتبعت لخدمة ذكاء اصطناعي (Google Gemini) عشان تقرأ الأصناف والأسعار والتوصيل والخدمة والضريبة. مش بيتبعت مع الصورة اسمك ولا حساباتك ولا رصيدك ولا أي بيانات مالية تانية، والصورة نفسها مش بتتخزن عندنا ولا بتتحفظ بعد القراءة.</p>
 <p>ولو استخدمت توزيع الأسماء بالصوت، النص اللي اتعرّف عليه من كلامك (زي «برجر لعمر وبيتزا ليا») هو اللي بيتبعت للخدمة عشان تفهم مين أخذ إيه، ومش بيتبعت معاه أي بيانات تانية. الصوت نفسه مش بيتسجل ولا بيتبعت. لو رفضت الموافقة، تقدر تدخّل الأصناف والأسماء بإيدك من غير ما يتبعت أي حاجة.</p>
 <h2>حذف بياناتك</h2>
-<p>تقدر تمسح بياناتك من الموبايل في أي وقت. لطلب حذف حسابك وبياناتك على الخادم، راسلنا على: mytma24@gmail.com.</p>
+<p>تقدر تمسح بياناتك من الموبايل في أي وقت. لطلب حذف حسابك وبياناتك على الخادم، راسلنا على: mytma24@gmail.com. النسخة الاحتياطية اللي على درايفك بتفضل لحد ما تمسحها انت بنفسك.</p>
 <h2>تواصل</h2><p>mytma24@gmail.com</p>
 <hr dir="ltr"><div dir="ltr"><h1>Privacy Policy: Daftar Qoroshey</h1>
-<p>Last updated: Dec 18, 2026.</p>
+<p>Last updated: Jan 1, 2027.</p>
 <ul><li>Your financial records live on your phone. If you sign in, they sync to your account on Supabase so you can restore them on another phone.</li>
 <li>Account data: the email and name you enter.</li>
-<li>Anonymous error reports: app version, error type and code location only. No messages, amounts or names.</li>
+<li>Anonymous error reports: app version, error type and code location only. No messages, amounts or names.</li><li>Google Drive backup (optional, off by default): if you turn it on, the app saves a copy of your data once a day as a JSON file in a folder called Qoroshey in your own Google Drive. The app can only see the files it created itself; the rest of your Drive stays invisible to it. That file lives in your account, not ours, and it goes away when you delete it from Drive or turn backup off in the app.</li><li>Notifications: we use Firebase Cloud Messaging (Google's notification service) so an update notice can reach you with the app closed. The phone subscribes to a general updates topic; no name, email or financial data goes with it, and the notice itself only says a new version is out. You can turn notifications off in your phone settings at any time.</li>
 <li>If you turn on bank SMS or notification capture, the app reads only messages from the senders you pick, parses amount, merchant and date on the device, and does not store or send the message text, except when the AI reading option is on.</li>
 <li>Optional and off by default: "Ask the AI when a message is unclear". If you turn it on and the app cannot read a particular bank notification, that message text alone is sent to an AI service (Google Gemini) through our server to extract the amount and merchant. No account details, balances, names or phone numbers go with it. Verification codes and passwords are never sent whatever the setting, and we do not store the text.</li>
 <li>The in-app assistant works the same way: the words you type or say are sent to the service so it can understand them, without your financial data. If there is no connection or the service is unavailable, the app falls back to on-device rules.</li>
@@ -32,5 +33,5 @@
 <li>Voice entry uses your phone's speech service; we do not record audio.</li>
 <li>«3lya Kam» (bill splitting) reads a restaurant bill with the camera. The first time you use it the app asks for your clear consent on the phone, and nothing is sent before you agree. If you agree, the bill photo is sent to an AI service (Google Gemini) to read the lines, prices, delivery, service and tax. Your name, accounts, balances and other financial data never go with the photo, and the photo is not stored by us after it is read.</li>
 <li>If you assign the lines by voice, the text your phone recognised from what you said (e.g. "burger for Omar, pizza for me") is what is sent to the service so it can tell who had what; nothing else goes with it. The audio itself is not recorded or sent. If you decline, you can type the lines and the names yourself and nothing is sent.</li>
-<li>Deletion: delete local data any time in the app. To delete your server account and data, email mytma24@gmail.com.</li></ul></div>
+<li>Deletion: delete local data any time in the app. To delete your server account and data, email mytma24@gmail.com. Your Drive backup stays until you delete it yourself.</li></ul></div>
 </body></html>
